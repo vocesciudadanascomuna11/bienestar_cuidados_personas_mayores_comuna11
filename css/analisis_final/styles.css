@@ -1,0 +1,345 @@
+:root {
+    --gold-primary: #C5A058;
+    --gold-light: #FDFBF7;
+    --blue-dark: #67532a;
+    --blue-hero-start: #67532a;
+    --blue-hero-end: #C5A058;
+    --text-dark: #1e293b;
+    --bg-light: #f8faff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+main.container {
+    flex: 1 0 auto;
+    padding-bottom: 4rem; /* Genera un colchón seguro para que el footer nunca se tape */
+}
+
+.custom-nav-item {
+    color: #4a5568 !important;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.75rem 1.5rem !important;
+    border: none !important;
+    border-bottom: 3px solid transparent !important;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-nav-item .nav-icon {
+    font-size: 1.4rem;
+    opacity: 0.8;
+}
+
+.custom-nav-item:hover {
+    color: var(--gold-primary) !important;
+}
+
+.custom-nav-item.active {
+    color: var(--gold-primary) !important;
+    background: none !important;
+    font-weight: 700;
+    border-bottom: 3px solid var(--gold-primary) !important;
+}
+
+.custom-nav-item.active .nav-icon {
+    opacity: 1;
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, var(--blue-hero-start) 0%, var(--blue-hero-end) 100%);
+    padding: 2.5rem 0;
+}
+
+.btn-light-blue {
+    background-color: #67532a;
+    border: none;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-light-blue:hover {
+    background-color: var(--gold-primary);
+    transform: translateY(-2px);
+}
+
+.hero-illustration {
+    max-height: 280px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    opacity: 0.85;
+}
+
+.tabs-container {
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 1rem;
+}
+
+.tab-btn {
+    background: var(--gold-primary);
+    border: 1px solid #b38f4d;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.tab-btn:hover {
+    background: #b38f4d;
+    color: #ffffff;
+    border-color: #9c7b3f;
+}
+
+.tab-btn.active {
+    background: #ffffff !important;
+    border: 2px solid var(--gold-primary) !important;
+    color: var(--text-dark) !important;
+    font-weight: 700;
+    box-shadow: 0 4px 8px rgba(197, 160, 88, 0.25);
+}
+
+.triangulation-table th {
+    background-color: #f1f5f9;
+    color: #334155;
+    font-weight: 700;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.evidences-header {
+    background-color: var(--gold-primary);
+}
+
+.border-start-gold {
+    border-left: 4px solid var(--gold-primary) !important;
+}
+
+/* --- DIAGRAMA DE RED CON FLECHAS SVG --- */
+.org-network-container-svg {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 240px 1fr;
+    grid-template-rows: auto auto;
+    gap: 4rem 5rem;
+    align-items: center;
+    justify-items: center;
+    max-width: 1000px;
+    margin: 3rem auto 2rem auto;
+    padding: 2rem 0;
+}
+
+.connector-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@media (max-width: 992px) {
+    .org-network-container-svg {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    .connector-svg {
+        display: none !important;
+    }
+}
+
+.org-card {
+    width: 100%;
+    max-width: 360px;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.org-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+.org-card.active-dimension {
+    border: 2px solid var(--gold-primary) !important;
+    box-shadow: 0 0 0 3px rgba(197, 160, 88, 0.25) !important;
+}
+
+.org-card-header {
+    background-color: var(--gold-primary);
+}
+
+.card-tl { grid-column: 1; grid-row: 1; justify-self: start; }
+.card-tr { grid-column: 3; grid-row: 1; justify-self: end; }
+.card-bl { grid-column: 1; grid-row: 2; justify-self: start; }
+.card-br { grid-column: 3; grid-row: 2; justify-self: end; }
+
+.org-center-box {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    background-color: var(--gold-primary);
+    width: 240px;
+    padding: 1.5rem 1rem;
+    border-radius: 16px;
+    z-index: 3;
+    border: 3px solid #ffffff;
+    text-align: center;
+    align-self: center;
+    box-shadow: 0 8px 25px rgba(197, 160, 88, 0.35);
+}
+
+/* --- ESTILOS EXACTOS DEL MAPA DE CAUSAS --- */
+.mapa-causas-wrapper {
+    margin-bottom: 3rem;
+}
+
+.mapa-causas-mockup {
+    position: relative;
+    width: 100%;
+    max-width: 950px;
+    height: 520px;
+    margin: 2rem auto;
+    background: #ffffff;
+    padding: 1rem;
+}
+
+.circuit-border-box {
+    position: absolute;
+    top: 55px;
+    left: 80px;
+    right: 80px;
+    bottom: 55px;
+    border: 2px solid var(--gold-primary);
+    border-radius: 18px;
+    background: transparent;
+    z-index: 1;
+}
+
+.causas-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.causa-box {
+    position: absolute;
+    background: #ffffff;
+    border: 2px solid var(--gold-primary);
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4px 8px;
+    line-height: 1.15;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.causa-box:hover {
+    background-color: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(197, 160, 88, 0.25);
+}
+
+.causa-box.active-causa {
+    background-color: var(--gold-primary);
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(197, 160, 88, 0.35);
+}
+
+.top-box-1 { top: 32px; left: 240px; width: 130px; height: 46px; }
+.top-box-2 { top: 32px; right: 240px; width: 130px; height: 46px; }
+.side-box-l1 { top: 165px; left: 25px; width: 110px; height: 50px; }
+.side-box-l2 { top: 295px; left: 25px; width: 110px; height: 50px; }
+.side-box-r1 { top: 165px; right: 25px; width: 110px; height: 50px; }
+.side-box-r2 { top: 295px; right: 25px; width: 110px; height: 50px; }
+.bottom-box-1 { bottom: 32px; left: 260px; width: 120px; height: 46px; }
+.bottom-box-2 { bottom: 32px; right: 260px; width: 120px; height: 46px; }
+
+.causa-med {
+    position: absolute;
+    background: #ffffff;
+    border: 2px solid var(--gold-primary);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    z-index: 3;
+}
+
+.med-top-l { top: 125px; left: 280px; }
+.med-top-r { top: 125px; right: 280px; }
+.med-left { top: 230px; left: 175px; }
+.med-right { top: 230px; right: 175px; }
+.med-bottom { bottom: 115px; left: 50%; transform: translateX(-50%); }
+
+.causa-central-node {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--gold-primary);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 3px solid #fff;
+    box-shadow: 0 8px 20px rgba(197, 160, 88, 0.35);
+    z-index: 4;
+    width: 190px;
+}
+
+/* Footer limpio que siempre se posiciona al final del flujo */
+footer.footer {
+    flex-shrink: 0;
+    background-color: #C5A058; /* O el color oscuro que tenga tu footer por defecto */
+}
+
+@media (max-width: 992px) {
+    .mapa-causas-mockup {
+        height: auto;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+    }
+    .circuit-border-box {
+        display: none;
+    }
+    .causa-box, .causa-med, .causa-central-node {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: none !important;
+        margin: 5px 0;
+    }
+    .causas-svg {
+        display: none !important;
+    }
+}
