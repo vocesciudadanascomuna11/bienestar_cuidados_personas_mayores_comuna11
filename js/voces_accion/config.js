@@ -284,7 +284,58 @@ const SITE_DATA1 = {
                     fecha: "2026",
                     lugar: "Comuna 11 • Medellín",
                     descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-27",
+                    src: "../img/TallerAutocuidado/TallerAutocuidado1.webp",
+                    tag: "TALLER AUTOCUIDADO",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-28",
+                    src: "../img/TallerAutocuidado/TallerAutocuidado2.webp",
+                    tag: "TALLER AUTOCUIDADO",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-29",
+                    src: "../img/TallerAutocuidado/TallerAutocuidado3.webp",
+                    tag: "TALLER AUTOCUIDADO",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-30",
+                    src: "../img/TallerAutocuidado/TallerAutocuidado4.webp",
+                    tag: "TALLER AUTOCUIDADO",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-31",
+                    src: "../img/TallerAutocuidado/TallerAutocuidado5.webp",
+                    tag: "TALLER AUTOCUIDADO",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
                 }
+
             ]
         },
         {
