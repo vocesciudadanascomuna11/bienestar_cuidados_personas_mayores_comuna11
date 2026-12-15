@@ -1,5 +1,6 @@
 const RECENT_IMAGES_STORAGE_KEY = "voces_accion_recent_images_v1";
 const RECENT_VIDEOS_STORAGE_KEY = "voces_accion_recent_videos_v1";
+const RECENT_REPORTS_STORAGE_KEY = "voces_accion_recent_reports_v1";
 
 document.addEventListener("DOMContentLoaded", () => {
     renderNavbar();
@@ -71,6 +72,8 @@ function renderVocesAccionTabs(containerId) {
             renderImagenesGallery(panelBody, currentTab);
         } else if (currentTab.id === "videos") {
             renderVideosGallery(panelBody, currentTab);
+        } else if (currentTab.id === "informes") {
+            renderInformesGallery(panelBody, currentTab);
         } else {
             renderSimpleTabContent(panelBody, currentTab);
         }
@@ -592,7 +595,245 @@ function renderVideosGallery(panelElement, tabData) {
 }
 
 // =========================================================================
-// RENDERIZADOR BASE PARA INFORMES
+// PESTAÑA INFORMES (PDF EN LECTOR): RECIENTES (5) + VISOR PDF + GRILLA
+// =========================================================================
+
+const FIXED_REPORT_CATEGORIES = ["TODAS", "COMUNICADOS DE PRENSA", "INFORMES PERIODÍSTICOS"];
+
+function getReportThumbnail(report) {
+    if (report && report.thumbnail) return report.thumbnail;
+    return "../img/GrupoFocal/GrupoFocal1.webp";
+}
+
+function renderPdfViewerStage(report) {
+    const pdfSrc = (report && report.pdfUrl) ? report.pdfUrl.trim() : "";
+    if (!pdfSrc) {
+        return `
+            <div class="pdf-viewer-empty">
+                <i class="far fa-file-pdf fa-2x mb-2 text-secondary"></i>
+                <p class="mb-0">Aún no se ha configurado la ruta del archivo PDF para este documento.</p>
+            </div>
+        `;
+    }
+
+    return `
+        <iframe
+            class="pdf-reader-iframe"
+            src="${pdfSrc}#view=FitH"
+            title="${report.titulo}"
+            loading="lazy">
+        </iframe>
+    `;
+}
+
+function renderInformesGallery(panelElement, tabData) {
+    const informes = Array.isArray(tabData.informes) ? tabData.informes.filter(inf => inf && inf.id) : [];
+    if (!informes.length) {
+        panelElement.innerHTML = `<p class="text-muted mb-0">Aún no hay comunicados ni informes cargados.</p>`;
+        return;
+    }
+
+    let recentIds = getRecentIds(informes, RECENT_REPORTS_STORAGE_KEY, 5);
+    let selectedReportId = recentIds[0] || informes[0].id;
+    let activeCategory = "TODAS";
+
+    const extraCategories = informes
+        .map(inf => inf.tag)
+        .filter(tag => tag && !FIXED_REPORT_CATEGORIES.includes(tag));
+    const categories = [...FIXED_REPORT_CATEGORIES, ...new Set(extraCategories)];
+
+    function selectReport(reportId, scrollToViewer = false) {
+        selectedReportId = reportId;
+        recentIds = pushRecentId(reportId, informes, RECENT_REPORTS_STORAGE_KEY, 5);
+        drawReports();
+        if (scrollToViewer) {
+            const viewer = document.getElementById("featured-report-anchor");
+            if (viewer) {
+                viewer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        }
+    }
+
+    function drawReports() {
+        const foundIndex = informes.findIndex(inf => inf.id === selectedReportId);
+        const selectedIndex = foundIndex >= 0 ? foundIndex : 0;
+        const selectedReport = informes[selectedIndex];
+        const recentReports = recentIds
+            .map(id => informes.find(inf => inf.id === id))
+            .filter(Boolean);
+
+        const filteredReports = activeCategory === "TODAS"
+            ? informes
+            : informes.filter(inf => inf.tag === activeCategory);
+
+        const hasPdf = Boolean(selectedReport.pdfUrl && selectedReport.pdfUrl.trim());
+        const hasOneDrive = Boolean(selectedReport.onedriveUrl && selectedReport.onedriveUrl.trim());
+
+        panelElement.innerHTML = `
+            <div class="gallery-layout">
+                <!-- COLUMNA IZQUIERDA: LOS 5 DOCUMENTOS RECIENTES VISITADOS -->
+                <aside class="gallery-sidebar" aria-label="Informes y comunicados vistos recientemente">
+                    <h3 class="gallery-sidebar-title">Recientes</h3>
+                    <div class="recent-list">
+                        ${recentReports.map(item => `
+                            <article 
+                                class="recent-card ${item.id === selectedReport.id ? 'is-current' : ''}" 
+                                data-report-id="${item.id}"
+                                title="Abrir: ${item.titulo}">
+                                <div class="recent-thumb-wrapper recent-report-thumb">
+                                    <img src="${getReportThumbnail(item)}" alt="${item.titulo}" loading="lazy">
+                                    <span class="report-pdf-mini">
+                                        <i class="far fa-file-pdf"></i>
+                                    </span>
+                                </div>
+                                <span class="media-tag-pill">${item.tag}</span>
+                                <h4 class="recent-card-title">${item.titulo}</h4>
+                                <div class="recent-card-meta">${item.lugar} • ${item.fecha}</div>
+                            </article>
+                        `).join('')}
+                    </div>
+                </aside>
+
+                <!-- PANEL DERECHO: TÍTULO + LECTOR PDF + DESCRIPCIÓN ABAJO + GRILLA -->
+                <div class="gallery-main-panel">
+                    <div id="featured-report-anchor">
+                        <h2 class="gallery-main-title">${tabData.encabezado}</h2>
+                        <div class="gallery-main-subtitle">${tabData.subtitulo}</div>
+                        <p class="gallery-main-intro">${tabData.descripcion}</p>
+                    </div>
+
+                    <!-- Visor principal del PDF -->
+                    <div class="featured-viewer-card">
+                        <div class="pdf-viewer-toolbar">
+                            <div class="pdf-toolbar-title">
+                                <i class="far fa-file-pdf text-danger me-2"></i>
+                                <span>${selectedReport.titulo}</span>
+                            </div>
+                            <div class="pdf-toolbar-actions">
+                                ${hasPdf ? `
+                                    <a href="${selectedReport.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-external-link-alt me-1"></i>Abrir PDF
+                                    </a>
+                                    <a href="${selectedReport.pdfUrl}" download class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-download me-1"></i>Descargar
+                                    </a>
+                                ` : ''}
+                                ${hasOneDrive ? `
+                                    <a href="${selectedReport.onedriveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-cloud me-1"></i>OneDrive
+                                    </a>
+                                ` : ''}
+                                <span class="badge bg-dark rounded-pill px-3 py-2">${selectedIndex + 1} / ${informes.length}</span>
+                            </div>
+                        </div>
+
+                        <div class="featured-pdf-stage">
+                            <button type="button" class="viewer-nav-btn viewer-nav-prev" id="btn-prev-report" title="Documento anterior" aria-label="Documento anterior">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+
+                            ${renderPdfViewerStage(selectedReport)}
+
+                            <button type="button" class="viewer-nav-btn viewer-nav-next" id="btn-next-report" title="Documento siguiente" aria-label="Documento siguiente">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Descripción DEBAJO del lector PDF -->
+                        <div class="featured-caption-body">
+                            <span class="media-tag-pill">${selectedReport.tag}</span>
+                            <h3 class="featured-caption-title">${selectedReport.titulo}</h3>
+                            <div class="featured-caption-meta">
+                                <span><i class="fas fa-map-marker-alt me-1 text-secondary"></i>${selectedReport.lugar}</span>
+                                <span><i class="fas fa-user me-1 text-secondary"></i>${selectedReport.autor}</span>
+                                <span><i class="far fa-calendar-alt me-1 text-secondary"></i>${selectedReport.fecha}</span>
+                            </div>
+                            <p class="featured-caption-desc">${selectedReport.descripcion}</p>
+                        </div>
+                    </div>
+
+                    <!-- Grilla inferior: Comunicados de prensa e informes periodísticos -->
+                    <div class="gallery-grid-header">
+                        <div>
+                            <h4 class="fw-bold text-dark mb-0" style="font-size: 1.05rem;">Documentos del proyecto</h4>
+                            <small class="text-muted">Haz clic en cualquier comunicado o informe para cargarlo en el lector PDF</small>
+                        </div>
+                        <div class="gallery-filter-pills">
+                            ${categories.map(cat => `
+                                <button 
+                                    type="button" 
+                                    class="filter-pill-btn ${cat === activeCategory ? 'active' : ''}" 
+                                    data-report-category="${cat}">
+                                    ${cat}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="gallery-grid">
+                        ${filteredReports.length ? filteredReports.map(item => `
+                            <article 
+                                class="grid-photo-card ${item.id === selectedReport.id ? 'is-selected' : ''}" 
+                                data-report-id="${item.id}">
+                                <div class="grid-photo-thumb">
+                                    <img src="${getReportThumbnail(item)}" alt="${item.titulo}" loading="lazy">
+                                    <span class="grid-photo-badge-icon" title="Leer PDF">
+                                        <i class="far fa-file-pdf"></i>
+                                    </span>
+                                </div>
+                                <div class="grid-photo-body">
+                                    <div><span class="media-tag-pill">${item.tag}</span></div>
+                                    <h5 class="grid-photo-title">${item.titulo}</h5>
+                                    <div class="grid-photo-meta">${item.lugar} • ${item.fecha}</div>
+                                </div>
+                            </article>
+                        `).join('') : `
+                            <div class="col-12">
+                                <p class="text-muted mb-0">No hay documentos en la categoría "${activeCategory}".</p>
+                            </div>
+                        `}
+                    </div>
+                </div>
+            </div>
+        `;
+
+        panelElement.querySelectorAll("[data-report-id]").forEach(card => {
+            card.addEventListener("click", () => {
+                const id = card.getAttribute("data-report-id");
+                selectReport(id, true);
+            });
+        });
+
+        const prevBtn = document.getElementById("btn-prev-report");
+        const nextBtn = document.getElementById("btn-next-report");
+
+        if (prevBtn) {
+            prevBtn.addEventListener("click", () => {
+                const prevIndex = (selectedIndex - 1 + informes.length) % informes.length;
+                selectReport(informes[prevIndex].id, false);
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener("click", () => {
+                const nextIndex = (selectedIndex + 1) % informes.length;
+                selectReport(informes[nextIndex].id, false);
+            });
+        }
+
+        panelElement.querySelectorAll("[data-report-category]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                activeCategory = btn.getAttribute("data-report-category");
+                drawReports();
+            });
+        });
+    }
+
+    drawReports();
+}
+
+// =========================================================================
+// RENDERIZADOR BASE PARA OTRAS SECCIONES SIMPLES
 // =========================================================================
 
 function renderSimpleTabContent(panelElement, currentTab) {

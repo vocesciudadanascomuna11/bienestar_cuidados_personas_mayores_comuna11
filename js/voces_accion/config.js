@@ -813,11 +813,95 @@ const SITE_DATA1 = {
             icon: "fas fa-file-alt",
             active: false,
             encabezado: "VOCES CIUDADANAS — INFORMES",
-            subtitulo: "Síntesis, relatorías y documentos de análisis del proceso",
-            descripcion: "Documentos e informes derivados del trabajo con habitantes e instituciones en la Comuna 11.",
-            items: [
-                { tag: "SÍNTESIS", titulo: "Informe de hallazgos y propuestas", meta: "Documento de trabajo • Comuna 11" },
-                { tag: "ARTICULACIÓN", titulo: "Lineamientos de bienestar y cuidado", meta: "Documento de trabajo • Laureles-Estadio" }
+            subtitulo: "Comunicados de prensa e informes periodísticos — Comuna 11",
+            descripcion: "Consulta los comunicados de prensa e informes periodísticos en formato PDF (convertidos desde Word) directamente en el lector integrado o descárgalos.",
+            // Coloca tus archivos PDF exportados desde Word en una carpeta local (ej. ../docs/informes/)
+            // y opcionalmente conserva `onedriveUrl` como respaldo.
+            informes: [
+                {
+                    id: "inf-01",
+                    pdfUrl: "../docs/ComunicadosPrensa/ComunicadoPrensa1.pdf",
+                    onedriveUrl: "",
+                    thumbnail: "../img/GrupoFocal/GrupoFocal1.webp",
+                    tag: "COMUNICADOS DE PRENSA",
+                    titulo: "Comunicado de prensa: Encuentro comunitario por el bienestar del adulto mayor",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Barrio Estadio • Comuna 11",
+                    descripcion: "Comunicado oficial sobre los principales planteamientos de la comunidad en torno al cuidado, la movilidad segura y el acompañamiento de las personas mayores en Laureles-Estadio."
+                },
+                {
+                    id: "inf-02",
+                    pdfUrl: "../docs/ComunicadosPrensa/ComunicadoPrensa2.pdf",
+                    onedriveUrl: "",
+                    thumbnail: "../img/TallerLideres1/TallerLideres1_1.webp",
+                    tag: "COMUNICADOS DE PRENSA",
+                    titulo: "Informe periodístico: Entornos protectores y redes de cuidado en Laureles-Estadio",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Laureles-Estadio • Comuna 11",
+                    descripcion: "Crónica y análisis periodístico basado en grupos focales, talleres con líderes y recorridos barriales sobre las condiciones cotidianas de las personas mayores."
+                },
+                {
+                    id: "inf-03",
+                    pdfUrl: "../docs/ComunicadosPrensa/ComunicadoPrensa3.pdf",
+                    onedriveUrl: "",
+                    thumbnail: "../img/TallerAutocuidado/TallerAutocuidado1.webp",
+                    tag: "COMUNICADOS DE PRENSA",
+                    titulo: "Comunicado de prensa: Jornadas de autocuidado y liderazgo comunitario",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Boletín informativo sobre las actividades de autocuidado y articulación con líderes sociales realizadas en el marco del proceso participativo."
+                },
+                {
+                    id: "inf-04",
+                    pdfUrl: "../docs/InformesPeriodisticos/InformePeriodistico1.pdf",
+                    onedriveUrl: "",
+                    thumbnail: "../img/UniversidadJueves/UniversidadJueves1.webp",
+                    tag: "INFORMES PERIODÍSTICOS",
+                    titulo: "Informe periodístico: Espacio público, parques y autonomía en la adultez mayor",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Reportaje y síntesis de testimonios recogidos en encuentros ciudadanos sobre andenes, zonas verdes, iluminación y participación de los adultos mayores."
+                },
+                {
+                    id: "inf-05",
+                    pdfUrl: "../docs/InformesPeriodisticos/InformePeriodistico2.pdf",
+                    onedriveUrl: "",
+                    thumbnail: "../img/UniversidadJueves/UniversidadJueves1.webp",
+                    tag: "INFORMES PERIODÍSTICOS",
+                    titulo: "Informe periodístico: Espacio público, parques y autonomía en la adultez mayor",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Reportaje y síntesis de testimonios recogidos en encuentros ciudadanos sobre andenes, zonas verdes, iluminación y participación de los adultos mayores."
+                },
+                {
+                    id: "inf-06",
+                    pdfUrl: "../docs/InformesPeriodisticos/InformePeriodistico3.pdf",
+                    onedriveUrl: "",
+                    thumbnail: "../img/UniversidadJueves/UniversidadJueves1.webp",
+                    tag: "INFORMES PERIODÍSTICOS",
+                    titulo: "Informe periodístico: Espacio público, parques y autonomía en la adultez mayor",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Reportaje y síntesis de testimonios recogidos en encuentros ciudadanos sobre andenes, zonas verdes, iluminación y participación de los adultos mayores."
+                },
+                {
+                    id: "inf-07",
+                    pdfUrl: "../docs/InformesPeriodisticos/InformePeriodistico4.pdf",
+                    onedriveUrl: "",
+                    thumbnail: "../img/UniversidadJueves/UniversidadJueves1.webp",
+                    tag: "INFORMES PERIODÍSTICOS",
+                    titulo: "Informe periodístico: Espacio público, parques y autonomía en la adultez mayor",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Reportaje y síntesis de testimonios recogidos en encuentros ciudadanos sobre andenes, zonas verdes, iluminación y participación de los adultos mayores."
+                }
             ]
         }
     ]
