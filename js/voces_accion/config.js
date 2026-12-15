@@ -23,7 +23,6 @@ const SITE_DATA1 = {
             encabezado: "VOCES CIUDADANAS",
             subtitulo: "Bienestar y cuidado de las personas mayores — Comuna 11",
             descripcion: "Galería fotográfica y registro visual de encuentros comunitarios, espacio público y jornadas en el barrio Estadio y Laureles.",
-            // Aquí irás agregando las fotos reales desde tu carpeta ../img/voces_accion/galeria/
             galeria: [
                 {
                     id: "img-01",
@@ -334,8 +333,397 @@ const SITE_DATA1 = {
                     fecha: "2026",
                     lugar: "Comuna 11 • Medellín",
                     descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-32",
+                    src: "../img/TallerLideres1/TallerLideres1_1.webp",
+                    tag: "TALLER 1 LÍDERES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-33",
+                    src: "../img/TallerLideres1/TallerLideres1_2.webp",
+                    tag: "TALLER 1 LÍDERES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-34",
+                    src: "../img/TallerLideres1/TallerLideres1_3.webp",
+                    tag: "TALLER 1 LÍDERES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-35",
+                    src: "../img/TallerLideres1/TallerLideres1_4.webp",
+                    tag: "TALLER 1 LÍDERES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-36",
+                    src: "../img/TallerLideres1/TallerLideres1_5.webp",
+                    tag: "TALLER 1 LÍDERES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-37",
+                    src: "../img/TallerLideres1/TallerLideres1_6.webp",
+                    tag: "TALLER 1 LÍDERES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-38",
+                    src: "../img/TallerLideres1/TallerLideres1_7.webp",
+                    tag: "TALLER 1 LÍDERES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-39",
+                    src: "../img/TallerLideres1/TallerLideres1_8.webp",
+                    tag: "TALLER 1 LÍDERES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-40",
+                    src: "../img/TallerLideres1/TallerLideres1_9.webp",
+                    tag: "TALLER 1 LÍDERES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-41",
+                    src: "../img/TallerLideres1/TallerLideres1_10.webp",
+                    tag: "TALLER 1 LÍDERES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-42",
+                    src: "../img/TallerLideres2/TallerLideres2_1.webp",
+                    tag: "TALLER 2 LÍDERES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-43",
+                    src: "../img/TallerLideres2/TallerLideres2_2.webp",
+                    tag: "TALLER 2 LÍDERES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-44",
+                    src: "../img/TallerLideres2/TallerLideres2_3.webp",
+                    tag: "TALLER 2 LÍDERES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-45",
+                    src: "../img/TallerLideres2/TallerLideres2_4.webp",
+                    tag: "TALLER 2 LÍDERES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-46",
+                    src: "../img/UniversidadJueves/UniversidadJueves1.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-47",
+                    src: "../img/UniversidadJueves/UniversidadJueves2.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-48",
+                    src: "../img/UniversidadJueves/UniversidadJueves3.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-49",
+                    src: "../img/UniversidadJueves/UniversidadJueves4.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-50",
+                    src: "../img/UniversidadJueves/UniversidadJueves5.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-51",
+                    src: "../img/UniversidadJueves/UniversidadJueves6.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-52",
+                    src: "../img/UniversidadJueves/UniversidadJueves7.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-53",
+                    src: "../img/UniversidadJueves/UniversidadJueves8.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-54",
+                    src: "../img/UniversidadJueves/UniversidadJueves9.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-55",
+                    src: "../img/UniversidadJueves/UniversidadJueves10.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-56",
+                    src: "../img/UniversidadJueves/UniversidadJueves11.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-57",
+                    src: "../img/UniversidadJueves/UniversidadJueves12.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-58",
+                    src: "../img/UniversidadJueves/UniversidadJueves13.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-59",
+                    src: "../img/UniversidadJueves/UniversidadJueves14.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-60",
+                    src: "../img/UniversidadJueves/UniversidadJueves15.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-61",
+                    src: "../img/UniversidadJueves/UniversidadJueves16.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-62",
+                    src: "../img/UniversidadJueves/UniversidadJueves17.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-63",
+                    src: "../img/UniversidadJueves/UniversidadJueves18.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-64",
+                    src: "../img/UniversidadJueves/UniversidadJueves19.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-65",
+                    src: "../img/UniversidadJueves/UniversidadJueves20.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-66",
+                    src: "../img/UniversidadJueves/UniversidadJueves21.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-67",
+                    src: "../img/UniversidadJueves/UniversidadJueves22.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-68",
+                    src: "../img/UniversidadJueves/UniversidadJueves23.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-69",
+                    src: "../img/UniversidadJueves/UniversidadJueves24.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
+                },
+                {
+                    id: "img-70",
+                    src: "../img/UniversidadJueves/UniversidadJueves25.webp",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Socialización de hallazgos comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Presentación de las voces recopiladas y validación de las prioridades propuestas por los habitantes de Laureles-Estadio."
                 }
-
             ]
         },
         {
@@ -344,11 +732,79 @@ const SITE_DATA1 = {
             icon: "fas fa-video",
             active: false,
             encabezado: "VOCES CIUDADANAS — AUDIOVISUAL",
-            subtitulo: "Relatos, testimonios y piezas audiovisuales del territorio",
-            descripcion: "Espacio destinado a entrevistas, cápsulas audiovisuales y registros de las voces ciudadanas en la Comuna 11.",
-            items: [
-                { tag: "TESTIMONIO", titulo: "Voces de la comunidad mayor", meta: "Pieza audiovisual • Comuna 11" },
-                { tag: "TERRITORIO", titulo: "Movilidad y cuidado cotidiano", meta: "Pieza audiovisual • Laureles-Estadio" }
+            subtitulo: "Bienestar y cuidado de las personas mayores — Comuna 11",
+            descripcion: "Registro audiovisual, testimonios y encuentros registrados en YouTube e Instagram sobre el bienestar y cuidado de los adultos mayores en Laureles-Estadio.",
+            // Soporta YouTube (`youtubeId` o `url`) e Instagram (`platform: "instagram"` + `url` o `embedHtml` + `thumbnail`)
+            videos: [
+                {
+                    id: "vid-01",
+                    platform: "youtube",
+                    youtubeId: "m0-SZ4zxRKc",
+                    tag: "GRUPO FOCAL",
+                    titulo: "Diálogo comunitario en la Comuna 11",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Barrio Estadio • Comuna 11",
+                    descripcion: "Registro audiovisual del encuentro con líderes y habitantes de la Comuna 11 donde se abordaron las necesidades cotidianas de cuidado, acompañamiento y espacio público."
+                },
+                {
+                    id: "vid-02",
+                    platform: "instagram",
+                    url: "https://www.instagram.com/reel/DalYbuntoJy/",
+                    thumbnail: "../img/TallerAutocuidado/TallerAutocuidado1.webp",
+                    // Opcional: si tienes el código de inserción exacto de Instagram, pégalo en embedHtml:
+                    embedHtml: "",
+                    tag: "TALLER AUTOCUIDADO",
+                    titulo: "Cápsula en Instagram: Jornada de autocuidado mayor",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Laureles-Estadio • Comuna 11",
+                    descripcion: "Síntesis breve publicada en Instagram sobre la jornada de autocuidado físico, emocional y comunitario realizada con adultos mayores del sector."
+                },
+                {
+                    id: "vid-03",
+                    platform: "youtube",
+                    youtubeId: "dQw4w9WgXcQ",
+                    tag: "TALLER LÍDERES",
+                    titulo: "Voces del taller con líderes comunitarios",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Testimonios y propuestas surgidas en el taller de líderes sobre redes de apoyo barrial y articulación institucional."
+                },
+                {
+                    id: "vid-04",
+                    platform: "youtube",
+                    youtubeId: "dQw4w9WgXcQ",
+                    tag: "UNIVERSIDAD DE LOS JUEVES",
+                    titulo: "Encuentro en Universidad de los Jueves",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Laureles-Estadio • Comuna 11",
+                    descripcion: "Participación y escucha ciudadana durante la jornada en Universidad de los Jueves, recogiendo miradas sobre entornos protectores."
+                },
+                {
+                    id: "vid-05",
+                    platform: "youtube",
+                    youtubeId: "dQw4w9WgXcQ",
+                    tag: "TERRITORIO",
+                    titulo: "Movilidad peatonal y espacios seguros",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Barrio Estadio • Comuna 11",
+                    descripcion: "Recorrido y reflexión sobre andenes, cruces y lugares de estancia segura para las personas mayores en la Comuna 11."
+                },
+                {
+                    id: "vid-06",
+                    platform: "youtube",
+                    youtubeId: "dQw4w9WgXcQ",
+                    tag: "COMUNIDAD",
+                    titulo: "Redes de cuidado y solidaridad barrial",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Comuna 11 • Medellín",
+                    descripcion: "Conversatorio comunitario sobre el fortalecimiento de la solidaridad vecinal y el acompañamiento oportuno a adultos mayores."
+                }
             ]
         },
         {

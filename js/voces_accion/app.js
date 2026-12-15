@@ -1,4 +1,5 @@
-const RECENT_STORAGE_KEY = "voces_accion_recent_images_v1";
+const RECENT_IMAGES_STORAGE_KEY = "voces_accion_recent_images_v1";
+const RECENT_VIDEOS_STORAGE_KEY = "voces_accion_recent_videos_v1";
 
 document.addEventListener("DOMContentLoaded", () => {
     renderNavbar();
@@ -68,6 +69,8 @@ function renderVocesAccionTabs(containerId) {
 
         if (currentTab.id === "imagenes") {
             renderImagenesGallery(panelBody, currentTab);
+        } else if (currentTab.id === "videos") {
+            renderVideosGallery(panelBody, currentTab);
         } else {
             renderSimpleTabContent(panelBody, currentTab);
         }
@@ -84,59 +87,67 @@ function renderVocesAccionTabs(containerId) {
 }
 
 // =========================================================================
-// PESTAÑA IMÁGENES: RECIENTES (5) + VISOR CON DESCRIPCIÓN ABAJO + GRILLA
+// UTILIDADES COMPARTIDAS DE RECIENTES (5 ÚLTIMOS VISITADOS)
 // =========================================================================
 
-function getRecentImageIds(galeria) {
-    const validIds = new Set(galeria.map(img => img.id));
+function getRecentIds(items, storageKey, limit = 5) {
+    const safeItems = Array.isArray(items) ? items.filter(item => item && item.id) : [];
+    const validIds = new Set(safeItems.map(item => item.id));
     let stored = [];
+
     try {
-        const raw = localStorage.getItem(RECENT_STORAGE_KEY);
+        const raw = localStorage.getItem(storageKey);
         if (raw) {
-            stored = JSON.parse(raw).filter(id => validIds.has(id));
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+                stored = parsed.filter(id => validIds.has(id));
+            }
         }
     } catch (e) {
         stored = [];
     }
 
-    // Completar hasta 5 con las primeras imágenes si aún no hay 5 visitadas
-    for (const item of galeria) {
-        if (stored.length >= 5) break;
+    for (const item of safeItems) {
+        if (stored.length >= limit) break;
         if (!stored.includes(item.id)) {
             stored.push(item.id);
         }
     }
 
-    return stored.slice(0, 5);
+    return stored.slice(0, limit);
 }
 
-function pushRecentImageId(imageId, galeria) {
-    const current = getRecentImageIds(galeria).filter(id => id !== imageId);
-    const updated = [imageId, ...current].slice(0, 5);
+function pushRecentId(itemId, items, storageKey, limit = 5) {
+    const current = getRecentIds(items, storageKey, limit).filter(id => id !== itemId);
+    const updated = [itemId, ...current].slice(0, limit);
     try {
-        localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(updated));
+        localStorage.setItem(storageKey, JSON.stringify(updated));
     } catch (e) {
         // Ignorar si el navegador bloquea storage
     }
     return updated;
 }
 
+// =========================================================================
+// PESTAÑA IMÁGENES: RECIENTES (5) + VISOR CON DESCRIPCIÓN ABAJO + GRILLA
+// =========================================================================
+
 function renderImagenesGallery(panelElement, tabData) {
-    const galeria = tabData.galeria || [];
+    const galeria = Array.isArray(tabData.galeria) ? tabData.galeria.filter(img => img && img.id) : [];
     if (!galeria.length) {
         panelElement.innerHTML = `<p class="text-muted mb-0">Aún no hay imágenes cargadas en la galería.</p>`;
         return;
     }
 
-    let recentIds = getRecentImageIds(galeria);
+    let recentIds = getRecentIds(galeria, RECENT_IMAGES_STORAGE_KEY, 5);
     let selectedImageId = recentIds[0] || galeria[0].id;
     let activeCategory = "TODAS";
 
-    const categories = ["TODAS", ...new Set(galeria.map(img => img.tag))];
+    const categories = ["TODAS", ...new Set(galeria.map(img => img.tag).filter(Boolean))];
 
     function selectImage(imageId, scrollToViewer = false) {
         selectedImageId = imageId;
-        recentIds = pushRecentImageId(imageId, galeria);
+        recentIds = pushRecentId(imageId, galeria, RECENT_IMAGES_STORAGE_KEY, 5);
         drawGallery();
         if (scrollToViewer) {
             const viewer = document.getElementById("featured-viewer-anchor");
@@ -147,7 +158,8 @@ function renderImagenesGallery(panelElement, tabData) {
     }
 
     function drawGallery() {
-        const selectedIndex = Math.max(0, galeria.findIndex(img => img.id === selectedImageId));
+        const foundIndex = galeria.findIndex(img => img.id === selectedImageId);
+        const selectedIndex = foundIndex >= 0 ? foundIndex : 0;
         const selectedImage = galeria[selectedIndex];
         const recentImages = recentIds
             .map(id => galeria.find(img => img.id === id))
@@ -257,7 +269,6 @@ function renderImagenesGallery(panelElement, tabData) {
             </div>
         `;
 
-        // Eventos clic en Recientes y en la Grilla
         panelElement.querySelectorAll("[data-image-id]").forEach(card => {
             card.addEventListener("click", () => {
                 const id = card.getAttribute("data-image-id");
@@ -265,7 +276,6 @@ function renderImagenesGallery(panelElement, tabData) {
             });
         });
 
-        // Botones Anterior / Siguiente del visor
         const prevBtn = document.getElementById("btn-prev-photo");
         const nextBtn = document.getElementById("btn-next-photo");
 
@@ -283,7 +293,6 @@ function renderImagenesGallery(panelElement, tabData) {
             });
         }
 
-        // Filtros por categoría
         panelElement.querySelectorAll("[data-category]").forEach(btn => {
             btn.addEventListener("click", () => {
                 activeCategory = btn.getAttribute("data-category");
@@ -296,7 +305,284 @@ function renderImagenesGallery(panelElement, tabData) {
 }
 
 // =========================================================================
-// RENDERIZADOR BASE PARA VIDEOS E INFORMES
+// PESTAÑA VIDEOS (YOUTUBE + INSTAGRAM): RECIENTES (5) + VISOR + GRILLA
+// =========================================================================
+
+function isInstagramVideo(video) {
+    if (!video) return false;
+    return video.platform === "instagram" || Boolean(video.url && video.url.includes("instagram.com"));
+}
+
+function extractYouTubeId(video) {
+    if (!video) return "";
+    if (video.youtubeId && typeof video.youtubeId === "string") {
+        return video.youtubeId.trim();
+    }
+    const rawUrl = video.url || "";
+    const match = rawUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    return match ? match[1] : "";
+}
+
+function getYouTubeEmbedUrl(video) {
+    const id = extractYouTubeId(video);
+    return id ? `https://www.youtube.com/embed/${id}?rel=0` : "";
+}
+
+function getVideoThumbnail(video) {
+    if (video && video.thumbnail) return video.thumbnail;
+    if (!isInstagramVideo(video)) {
+        const id = extractYouTubeId(video);
+        if (id) return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+    }
+    return "../img/hero-illustration.png";
+}
+
+function ensureInstagramScript() {
+    const runProcess = () => {
+        if (window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === "function") {
+            setTimeout(() => {
+                window.instgrm.Embeds.process();
+            }, 60);
+        }
+    };
+
+    const existingScript = document.getElementById("instagram-embed-script");
+    if (existingScript) {
+        if (window.instgrm && window.instgrm.Embeds) {
+            runProcess();
+        } else {
+            existingScript.addEventListener("load", runProcess, { once: true });
+        }
+        return;
+    }
+
+    const script = document.createElement("script");
+    script.id = "instagram-embed-script";
+    script.async = true;
+    script.src = "https://www.instagram.com/embed.js";
+    script.onload = runProcess;
+    document.body.appendChild(script);
+}
+
+function normalizeInstagramPermalink(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== "string") return "";
+    const withoutQuery = rawUrl.split("?")[0].trim();
+    return withoutQuery.endsWith("/") ? withoutQuery : `${withoutQuery}/`;
+}
+
+function renderVideoPlayerStage(video) {
+    if (isInstagramVideo(video)) {
+        const cleanUrl = normalizeInstagramPermalink(video.url);
+        const quote = (video.embedHtml && video.embedHtml.trim())
+            ? video.embedHtml
+            : `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="${cleanUrl}" data-instgrm-version="14"></blockquote>`;
+
+        return `
+            <div class="instagram-stage-box">
+                ${quote}
+            </div>
+        `;
+    }
+
+    const embedUrl = getYouTubeEmbedUrl(video);
+    if (!embedUrl) {
+        return `<div class="text-white p-4 text-center">URL o ID de YouTube no válido para este video.</div>`;
+    }
+
+    return `
+        <iframe 
+            src="${embedUrl}" 
+            title="${video.titulo}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            allowfullscreen
+            loading="lazy">
+        </iframe>
+    `;
+}
+
+function renderVideosGallery(panelElement, tabData) {
+    const videos = Array.isArray(tabData.videos) ? tabData.videos.filter(vid => vid && vid.id) : [];
+    if (!videos.length) {
+        panelElement.innerHTML = `<p class="text-muted mb-0">Aún no hay videos cargados en esta sección.</p>`;
+        return;
+    }
+
+    let recentIds = getRecentIds(videos, RECENT_VIDEOS_STORAGE_KEY, 5);
+    let selectedVideoId = recentIds[0] || videos[0].id;
+    let activeCategory = "TODAS";
+
+    const categories = ["TODAS", ...new Set(videos.map(vid => vid.tag).filter(Boolean))];
+
+    function selectVideo(videoId, scrollToViewer = false) {
+        selectedVideoId = videoId;
+        recentIds = pushRecentId(videoId, videos, RECENT_VIDEOS_STORAGE_KEY, 5);
+        drawVideos();
+        if (scrollToViewer) {
+            const viewer = document.getElementById("featured-video-anchor");
+            if (viewer) {
+                viewer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        }
+    }
+
+    function drawVideos() {
+        const foundIndex = videos.findIndex(vid => vid.id === selectedVideoId);
+        const selectedIndex = foundIndex >= 0 ? foundIndex : 0;
+        const selectedVideo = videos[selectedIndex];
+        const recentVideos = recentIds
+            .map(id => videos.find(vid => vid.id === id))
+            .filter(Boolean);
+
+        const filteredVideos = activeCategory === "TODAS"
+            ? videos
+            : videos.filter(vid => vid.tag === activeCategory);
+
+        const isInsta = isInstagramVideo(selectedVideo);
+
+        panelElement.innerHTML = `
+            <div class="gallery-layout">
+                <!-- COLUMNA IZQUIERDA: LOS 5 VIDEOS RECIENTES VISITADOS -->
+                <aside class="gallery-sidebar" aria-label="Videos vistos recientemente">
+                    <h3 class="gallery-sidebar-title">Recientes</h3>
+                    <div class="recent-list">
+                        ${recentVideos.map(item => `
+                            <article 
+                                class="recent-card ${item.id === selectedVideo.id ? 'is-current' : ''}" 
+                                data-video-id="${item.id}"
+                                title="Reproducir: ${item.titulo}">
+                                <div class="recent-thumb-wrapper recent-video-thumb">
+                                    <img src="${getVideoThumbnail(item)}" alt="${item.titulo}" loading="lazy">
+                                    <span class="video-play-mini">
+                                        <i class="${isInstagramVideo(item) ? 'fab fa-instagram' : 'fas fa-play'}"></i>
+                                    </span>
+                                </div>
+                                <span class="media-tag-pill">${item.tag}</span>
+                                <h4 class="recent-card-title">${item.titulo}</h4>
+                                <div class="recent-card-meta">${item.lugar} • ${item.fecha}</div>
+                            </article>
+                        `).join('')}
+                    </div>
+                </aside>
+
+                <!-- PANEL DERECHO: TÍTULO + VISOR + DESCRIPCIÓN ABAJO + RESTO DE VIDEOS -->
+                <div class="gallery-main-panel">
+                    <div id="featured-video-anchor">
+                        <h2 class="gallery-main-title">${tabData.encabezado}</h2>
+                        <div class="gallery-main-subtitle">${tabData.subtitulo}</div>
+                        <p class="gallery-main-intro">${tabData.descripcion}</p>
+                    </div>
+
+                    <!-- Visor principal del video -->
+                    <div class="featured-viewer-card">
+                        <div class="featured-video-stage ${isInsta ? 'is-instagram-stage' : ''}">
+                            <button type="button" class="viewer-nav-btn viewer-nav-prev" id="btn-prev-video" title="Video anterior" aria-label="Video anterior">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+
+                            ${renderVideoPlayerStage(selectedVideo)}
+
+                            <button type="button" class="viewer-nav-btn viewer-nav-next" id="btn-next-video" title="Video siguiente" aria-label="Video siguiente">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+
+                            <span class="viewer-counter-badge">${selectedIndex + 1} / ${videos.length}</span>
+                        </div>
+
+                        <!-- Descripción DEBAJO del video -->
+                        <div class="featured-caption-body">
+                            <span class="media-tag-pill">${selectedVideo.tag}</span>
+                            <h3 class="featured-caption-title">${selectedVideo.titulo}</h3>
+                            <div class="featured-caption-meta">
+                                <span><i class="fas fa-map-marker-alt me-1 text-secondary"></i>${selectedVideo.lugar}</span>
+                                <span><i class="fas fa-user me-1 text-secondary"></i>${selectedVideo.autor}</span>
+                                <span><i class="far fa-calendar-alt me-1 text-secondary"></i>${selectedVideo.fecha}</span>
+                            </div>
+                            <p class="featured-caption-desc">${selectedVideo.descripcion}</p>
+                        </div>
+                    </div>
+
+                    <!-- Grilla inferior: Todo el resto de videos -->
+                    <div class="gallery-grid-header">
+                        <div>
+                            <h4 class="fw-bold text-dark mb-0" style="font-size: 1.05rem;">Videoteca del proyecto</h4>
+                            <small class="text-muted">Haz clic en cualquier video para reproducirlo en el visor principal</small>
+                        </div>
+                        <div class="gallery-filter-pills">
+                            ${categories.map(cat => `
+                                <button 
+                                    type="button" 
+                                    class="filter-pill-btn ${cat === activeCategory ? 'active' : ''}" 
+                                    data-video-category="${cat}">
+                                    ${cat}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="gallery-grid">
+                        ${filteredVideos.map(item => `
+                            <article 
+                                class="grid-photo-card ${item.id === selectedVideo.id ? 'is-selected' : ''}" 
+                                data-video-id="${item.id}">
+                                <div class="grid-photo-thumb">
+                                    <img src="${getVideoThumbnail(item)}" alt="${item.titulo}" loading="lazy">
+                                    <span class="grid-photo-badge-icon" title="Reproducir video">
+                                        <i class="${isInstagramVideo(item) ? 'fab fa-instagram' : 'fas fa-play'}"></i>
+                                    </span>
+                                </div>
+                                <div class="grid-photo-body">
+                                    <div><span class="media-tag-pill">${item.tag}</span></div>
+                                    <h5 class="grid-photo-title">${item.titulo}</h5>
+                                    <div class="grid-photo-meta">${item.lugar} • ${item.fecha}</div>
+                                </div>
+                            </article>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+
+        if (isInsta) {
+            ensureInstagramScript();
+        }
+
+        panelElement.querySelectorAll("[data-video-id]").forEach(card => {
+            card.addEventListener("click", () => {
+                const id = card.getAttribute("data-video-id");
+                selectVideo(id, true);
+            });
+        });
+
+        const prevBtn = document.getElementById("btn-prev-video");
+        const nextBtn = document.getElementById("btn-next-video");
+
+        if (prevBtn) {
+            prevBtn.addEventListener("click", () => {
+                const prevIndex = (selectedIndex - 1 + videos.length) % videos.length;
+                selectVideo(videos[prevIndex].id, false);
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener("click", () => {
+                const nextIndex = (selectedIndex + 1) % videos.length;
+                selectVideo(videos[nextIndex].id, false);
+            });
+        }
+
+        panelElement.querySelectorAll("[data-video-category]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                activeCategory = btn.getAttribute("data-video-category");
+                drawVideos();
+            });
+        });
+    }
+
+    drawVideos();
+}
+
+// =========================================================================
+// RENDERIZADOR BASE PARA INFORMES
 // =========================================================================
 
 function renderSimpleTabContent(panelElement, currentTab) {
