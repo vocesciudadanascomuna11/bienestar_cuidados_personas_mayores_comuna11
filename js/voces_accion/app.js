@@ -337,22 +337,28 @@ function getVideoThumbnail(video) {
     return "../img/hero-illustration.png";
 }
 
+function triggerInstagramEmbedProcess() {
+    if (window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === "function") {
+        window.instgrm.Embeds.process();
+    }
+}
+
 function ensureInstagramScript() {
-    const runProcess = () => {
-        if (window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === "function") {
-            setTimeout(() => {
-                window.instgrm.Embeds.process();
-            }, 60);
-        }
-    };
+    if (window.instgrm && window.instgrm.Embeds) {
+        requestAnimationFrame(() => {
+            triggerInstagramEmbedProcess();
+            setTimeout(triggerInstagramEmbedProcess, 250);
+            setTimeout(triggerInstagramEmbedProcess, 900);
+        });
+        return;
+    }
 
     const existingScript = document.getElementById("instagram-embed-script");
     if (existingScript) {
-        if (window.instgrm && window.instgrm.Embeds) {
-            runProcess();
-        } else {
-            existingScript.addEventListener("load", runProcess, { once: true });
-        }
+        existingScript.addEventListener("load", () => {
+            triggerInstagramEmbedProcess();
+            setTimeout(triggerInstagramEmbedProcess, 300);
+        }, { once: true });
         return;
     }
 
@@ -360,7 +366,11 @@ function ensureInstagramScript() {
     script.id = "instagram-embed-script";
     script.async = true;
     script.src = "https://www.instagram.com/embed.js";
-    script.onload = runProcess;
+    script.onload = () => {
+        triggerInstagramEmbedProcess();
+        setTimeout(triggerInstagramEmbedProcess, 300);
+        setTimeout(triggerInstagramEmbedProcess, 900);
+    };
     document.body.appendChild(script);
 }
 
@@ -378,7 +388,7 @@ function renderVideoPlayerStage(video) {
             : `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="${cleanUrl}" data-instgrm-version="14"></blockquote>`;
 
         return `
-            <div class="instagram-stage-box">
+            <div class="instagram-stage-box" id="instagram-embed-container">
                 ${quote}
             </div>
         `;
