@@ -733,8 +733,11 @@ const SITE_DATA1 = {
             active: false,
             encabezado: "VOCES CIUDADANAS — AUDIOVISUAL",
             subtitulo: "Bienestar y cuidado de las personas mayores — Comuna 11",
-            descripcion: "Registro audiovisual, testimonios y encuentros registrados en YouTube e Instagram sobre el bienestar y cuidado de los adultos mayores en Laureles-Estadio.",
-            // Soporta YouTube (`youtubeId` o `url`) e Instagram (`platform: "instagram"` + `url` o `embedHtml` + `thumbnail`)
+            descripcion: "Registro audiovisual, testimonios, pódcasts y encuentros registrados en YouTube, Instagram, Spotify, iVoox y audio local sobre el bienestar y cuidado de los adultos mayores en Laureles-Estadio.",
+            // Soporta YouTube (`youtubeId` o `url`), Instagram (`platform: "instagram"` + `url` o `embedHtml` + `thumbnail`),
+            // Spotify (`platform: "spotify"` + `url` o `spotifyId` + `thumbnail`),
+            // iVoox (`platform: "ivoox"` + `url` o `embedHtml` + `thumbnail`)
+            // y Audio local (`platform: "audio"` + `audioUrl` o `url` + `thumbnail`)
             videos: [
                 {
                     id: "vid-01",
@@ -804,6 +807,32 @@ const SITE_DATA1 = {
                     fecha: "2026",
                     lugar: "Comuna 11 • Medellín",
                     descripcion: "Conversatorio comunitario sobre el fortalecimiento de la solidaridad vecinal y el acompañamiento oportuno a adultos mayores."
+                },
+                {
+                    id: "vid-07",
+                    platform: "spotify",
+                    url: "https://open.spotify.com/episode/5K2e7tjHtD6ktaNazUyOkn?si=kbXBhts5QcaOSMvxtfvlmg&nd=1&dlsi=7ee50a4b028d4a0e",
+                    // También puedes usar `spotifyId: "ID_EPISODIO_SPOTIFY"` y `spotifyType: "episode"` o `"show"`
+                    thumbnail: "../img/GrupoFocal/GrupoFocal1.webp",
+                    tag: "PODCAST",
+                    titulo: "Episodio 87_Diseño para el cuidado.",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Laureles-Estadio • Comuna 11",
+                    descripcion: "Episodio de pódcast en Spotify con diálogos y reflexiones sobre el cuidado, la participación y los entornos protectores para las personas mayores."
+                }, 
+                {
+                    id: "vid-09",
+                    platform: "ivoox",
+                    url: "https://www.ivoox.com/player_ej_180153572_6_1.html?c1=ee150c",
+                    embedHtml: "",
+                    thumbnail: "../img/GrupoFocal/GrupoFocal2.webp",
+                    tag: "PODCAST",
+                    titulo: "Episodio en iVoox — Voces Ciudadanas Comuna 11",
+                    autor: "Equipo Voces Ciudadanas",
+                    fecha: "2026",
+                    lugar: "Laureles-Estadio • Comuna 11",
+                    descripcion: "Reproductor embebido desde iVoox. Pega en `url` el enlace del reproductor de iVoox o el `<iframe>` completo en `embedHtml`."
                 }
             ]
         },

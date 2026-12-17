@@ -307,3 +307,36 @@ body {
         border-left: 1px solid #e2e8f0;
     }
 }
+
+
+/* ==========================================
+   IMAGEN DE LOGOS CENTRADA EN FOOTER
+   ========================================== */
+.footer-logos-wrapper {
+    width: 100%;
+    padding: 0 0.5rem;
+}
+
+.footer-logos-img {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 820px;
+    max-height: 155px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .footer-logos-img {
+        max-width: 100%;
+        max-height: 120px;
+    }
+}
+
+@media (max-width: 575px) {
+    .footer-logos-img {
+        max-height: 95px;
+    }
+}

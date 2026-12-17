@@ -131,6 +131,15 @@ function pushRecentId(itemId, items, storageKey, limit = 5) {
     return updated;
 }
 
+function escapeText(value) {
+    if (value === null || value === undefined) return "";
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
 // =========================================================================
 // PESTAÑA IMÁGENES: RECIENTES (5) + VISOR CON DESCRIPCIÓN ABAJO + GRILLA
 // =========================================================================
@@ -174,42 +183,39 @@ function renderImagenesGallery(panelElement, tabData) {
 
         panelElement.innerHTML = `
             <div class="gallery-layout">
-                <!-- COLUMNA IZQUIERDA: LAS 5 IMÁGENES RECIENTES VISITADAS -->
                 <aside class="gallery-sidebar" aria-label="Imágenes vistas recientemente">
                     <h3 class="gallery-sidebar-title">Recientes</h3>
                     <div class="recent-list">
                         ${recentImages.map(item => `
                             <article 
                                 class="recent-card ${item.id === selectedImage.id ? 'is-current' : ''}" 
-                                data-image-id="${item.id}"
-                                title="Ver: ${item.titulo}">
+                                data-image-id="${escapeText(item.id)}"
+                                title="Ver: ${escapeText(item.titulo)}">
                                 <div class="recent-thumb-wrapper">
-                                    <img src="${item.src}" alt="${item.titulo}" loading="lazy">
+                                    <img src="${escapeText(item.src)}" alt="${escapeText(item.titulo)}" loading="lazy">
                                 </div>
-                                <span class="media-tag-pill">${item.tag}</span>
-                                <h4 class="recent-card-title">${item.titulo}</h4>
-                                <div class="recent-card-meta">${item.lugar} • ${item.fecha}</div>
+                                <span class="media-tag-pill">${escapeText(item.tag)}</span>
+                                <h4 class="recent-card-title">${escapeText(item.titulo)}</h4>
+                                <div class="recent-card-meta">${escapeText(item.lugar)} • ${escapeText(item.fecha)}</div>
                             </article>
                         `).join('')}
                     </div>
                 </aside>
 
-                <!-- PANEL DERECHO: TÍTULO + VISOR + DESCRIPCIÓN ABAJO + RESTO DE IMÁGENES -->
                 <div class="gallery-main-panel">
                     <div id="featured-viewer-anchor">
-                        <h2 class="gallery-main-title">${tabData.encabezado}</h2>
-                        <div class="gallery-main-subtitle">${tabData.subtitulo}</div>
-                        <p class="gallery-main-intro">${tabData.descripcion}</p>
+                        <h2 class="gallery-main-title">${escapeText(tabData.encabezado)}</h2>
+                        <div class="gallery-main-subtitle">${escapeText(tabData.subtitulo)}</div>
+                        <p class="gallery-main-intro">${escapeText(tabData.descripcion)}</p>
                     </div>
 
-                    <!-- Visor principal de la imagen -->
                     <div class="featured-viewer-card">
                         <div class="featured-image-stage">
                             <button type="button" class="viewer-nav-btn viewer-nav-prev" id="btn-prev-photo" title="Imagen anterior" aria-label="Imagen anterior">
                                 <i class="fas fa-chevron-left"></i>
                             </button>
 
-                            <img src="${selectedImage.src}" alt="${selectedImage.titulo}">
+                            <img src="${escapeText(selectedImage.src)}" alt="${escapeText(selectedImage.titulo)}">
 
                             <button type="button" class="viewer-nav-btn viewer-nav-next" id="btn-next-photo" title="Imagen siguiente" aria-label="Imagen siguiente">
                                 <i class="fas fa-chevron-right"></i>
@@ -218,20 +224,18 @@ function renderImagenesGallery(panelElement, tabData) {
                             <span class="viewer-counter-badge">${selectedIndex + 1} / ${galeria.length}</span>
                         </div>
 
-                        <!-- Descripción DEBAJO de la imagen -->
                         <div class="featured-caption-body">
-                            <span class="media-tag-pill">${selectedImage.tag}</span>
-                            <h3 class="featured-caption-title">${selectedImage.titulo}</h3>
+                            <span class="media-tag-pill">${escapeText(selectedImage.tag)}</span>
+                            <h3 class="featured-caption-title">${escapeText(selectedImage.titulo)}</h3>
                             <div class="featured-caption-meta">
-                                <span><i class="fas fa-map-marker-alt me-1 text-secondary"></i>${selectedImage.lugar}</span>
-                                <span><i class="fas fa-user me-1 text-secondary"></i>${selectedImage.autor}</span>
-                                <span><i class="far fa-calendar-alt me-1 text-secondary"></i>${selectedImage.fecha}</span>
+                                <span><i class="fas fa-map-marker-alt me-1 text-secondary"></i>${escapeText(selectedImage.lugar)}</span>
+                                <span><i class="fas fa-user me-1 text-secondary"></i>${escapeText(selectedImage.autor)}</span>
+                                <span><i class="far fa-calendar-alt me-1 text-secondary"></i>${escapeText(selectedImage.fecha)}</span>
                             </div>
-                            <p class="featured-caption-desc">${selectedImage.descripcion}</p>
+                            <p class="featured-caption-desc">${escapeText(selectedImage.descripcion)}</p>
                         </div>
                     </div>
 
-                    <!-- Grilla inferior: Todo el resto de imágenes -->
                     <div class="gallery-grid-header">
                         <div>
                             <h4 class="fw-bold text-dark mb-0" style="font-size: 1.05rem;">Galería del proyecto</h4>
@@ -242,8 +246,8 @@ function renderImagenesGallery(panelElement, tabData) {
                                 <button 
                                     type="button" 
                                     class="filter-pill-btn ${cat === activeCategory ? 'active' : ''}" 
-                                    data-category="${cat}">
-                                    ${cat}
+                                    data-category="${escapeText(cat)}">
+                                    ${escapeText(cat)}
                                 </button>
                             `).join('')}
                         </div>
@@ -253,17 +257,17 @@ function renderImagenesGallery(panelElement, tabData) {
                         ${filteredImages.map(item => `
                             <article 
                                 class="grid-photo-card ${item.id === selectedImage.id ? 'is-selected' : ''}" 
-                                data-image-id="${item.id}">
+                                data-image-id="${escapeText(item.id)}">
                                 <div class="grid-photo-thumb">
-                                    <img src="${item.src}" alt="${item.titulo}" loading="lazy">
+                                    <img src="${escapeText(item.src)}" alt="${escapeText(item.titulo)}" loading="lazy">
                                     <span class="grid-photo-badge-icon" title="Ver fotografía">
                                         <i class="far fa-image"></i>
                                     </span>
                                 </div>
                                 <div class="grid-photo-body">
-                                    <div><span class="media-tag-pill">${item.tag}</span></div>
-                                    <h5 class="grid-photo-title">${item.titulo}</h5>
-                                    <div class="grid-photo-meta">${item.lugar} • ${item.fecha}</div>
+                                    <div><span class="media-tag-pill">${escapeText(item.tag)}</span></div>
+                                    <h5 class="grid-photo-title">${escapeText(item.titulo)}</h5>
+                                    <div class="grid-photo-meta">${escapeText(item.lugar)} • ${escapeText(item.fecha)}</div>
                                 </div>
                             </article>
                         `).join('')}
@@ -308,12 +312,78 @@ function renderImagenesGallery(panelElement, tabData) {
 }
 
 // =========================================================================
-// PESTAÑA VIDEOS (YOUTUBE + INSTAGRAM): RECIENTES (5) + VISOR + GRILLA
+// PESTAÑA VIDEOS (YOUTUBE + INSTAGRAM + SPOTIFY + IVOOX + AUDIO): RECIENTES + VISOR + GRILLA
 // =========================================================================
 
 function isInstagramVideo(video) {
     if (!video) return false;
     return video.platform === "instagram" || Boolean(video.url && video.url.includes("instagram.com"));
+}
+
+function isSpotifyVideo(video) {
+    if (!video) return false;
+    return video.platform === "spotify"
+        || Boolean(video.spotifyId)
+        || Boolean(video.url && video.url.includes("open.spotify.com"));
+}
+
+function isIvooxAudio(video) {
+    if (!video) return false;
+    return video.platform === "ivoox"
+        || Boolean(video.url && video.url.includes("ivoox.com"))
+        || Boolean(video.embedHtml && video.embedHtml.includes("ivoox.com"));
+}
+
+function isLocalAudio(video) {
+    if (!video) return false;
+    if (video.platform === "audio" || Boolean(video.audioUrl)) return true;
+    const candidate = (video.url || "").toLowerCase().split("?")[0];
+    return /\.(mp3|wav|ogg|m4a|aac|opus)$/i.test(candidate);
+}
+
+function extractIvooxSrc(video) {
+    if (!video) return "";
+    if (video.embedHtml && typeof video.embedHtml === "string") {
+        const match = video.embedHtml.match(/src=["']([^"']+)["']/i);
+        if (match && match[1]) return match[1].trim();
+    }
+    if (video.url && typeof video.url === "string") {
+        const raw = video.url.trim();
+        const innerMatch = raw.match(/src=["']([^"']+)["']/i);
+        if (innerMatch && innerMatch[1]) return innerMatch[1].trim();
+        return raw;
+    }
+    return "";
+}
+
+function parseSpotifyEmbedData(video) {
+    if (!video) return null;
+
+    let type = video.spotifyType === "show" ? "show" : "episode";
+    let id = (video.spotifyId || "").trim();
+
+    if (video.url && typeof video.url === "string") {
+        const match = video.url.match(/open\.spotify\.com\/(?:intl-[a-z]{2}\/)?(episode|show)\/([A-Za-z0-9]+)/i);
+        if (match) {
+            type = match[1].toLowerCase();
+            id = match[2];
+        }
+    }
+
+    if (!id) return null;
+
+    return {
+        type,
+        id,
+        embedUrl: `https://open.spotify.com/embed/${type}/${id}?utm_source=generator`
+    };
+}
+
+function getMediaBadgeIconClass(item) {
+    if (isInstagramVideo(item)) return "fab fa-instagram";
+    if (isSpotifyVideo(item)) return "fab fa-spotify";
+    if (isIvooxAudio(item) || isLocalAudio(item)) return "fas fa-podcast";
+    return "fas fa-play";
 }
 
 function extractYouTubeId(video) {
@@ -333,7 +403,7 @@ function getYouTubeEmbedUrl(video) {
 
 function getVideoThumbnail(video) {
     if (video && video.thumbnail) return video.thumbnail;
-    if (!isInstagramVideo(video)) {
+    if (!isInstagramVideo(video) && !isSpotifyVideo(video) && !isIvooxAudio(video) && !isLocalAudio(video)) {
         const id = extractYouTubeId(video);
         if (id) return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
     }
@@ -384,15 +454,86 @@ function normalizeInstagramPermalink(rawUrl) {
 }
 
 function renderVideoPlayerStage(video) {
+    const safeTitle = escapeText(video && video.titulo ? video.titulo : "Contenido multimedia");
+
     if (isInstagramVideo(video)) {
         const cleanUrl = normalizeInstagramPermalink(video.url);
         const quote = (video.embedHtml && video.embedHtml.trim())
             ? video.embedHtml
-            : `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="${cleanUrl}" data-instgrm-version="14"></blockquote>`;
+            : `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="${escapeText(cleanUrl)}" data-instgrm-version="14"></blockquote>`;
 
         return `
             <div class="instagram-stage-box" id="instagram-embed-container">
                 ${quote}
+            </div>
+        `;
+    }
+
+    if (isSpotifyVideo(video)) {
+        const spotifyData = parseSpotifyEmbedData(video);
+        if (!spotifyData) {
+            return `<div class="text-white p-4 text-center">URL o ID de Spotify no válido para este pódcast.</div>`;
+        }
+
+        return `
+            <div class="spotify-stage-box">
+                <iframe
+                    src="${escapeText(spotifyData.embedUrl)}"
+                    title="${safeTitle}"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy">
+                </iframe>
+            </div>
+        `;
+    }
+
+    if (isIvooxAudio(video)) {
+        const ivooxSrc = extractIvooxSrc(video);
+        if (!ivooxSrc) {
+            return `
+                <div class="audio-stage-box">
+                    <div class="local-audio-card">
+                        <div class="local-audio-controls-wrap">
+                            <div class="local-audio-label">Episodio en iVoox pendiente por configurar</div>
+                            <p class="small mb-0 opacity-75">Agrega la URL del reproductor de iVoox en <code>url</code> o el código <code>&lt;iframe&gt;</code> en <code>embedHtml</code> dentro de <code>config.js</code>.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        return `
+            <div class="audio-stage-box is-ivoox-audio">
+                <iframe
+                    src="${escapeText(ivooxSrc)}"
+                    title="${safeTitle}"
+                    frameborder="0"
+                    allowfullscreen
+                    loading="lazy">
+                </iframe>
+            </div>
+        `;
+    }
+
+    if (isLocalAudio(video)) {
+        const audioSrc = (video.audioUrl || video.url || "").trim();
+        if (!audioSrc) {
+            return `<div class="text-white p-4 text-center">Ruta de archivo de audio no válida para este pódcast.</div>`;
+        }
+
+        return `
+            <div class="audio-stage-box is-local-audio">
+                <div class="local-audio-card">
+                    <div class="local-audio-cover">
+                        <img src="${escapeText(getVideoThumbnail(video))}" alt="${safeTitle}">
+                    </div>
+                    <div class="local-audio-controls-wrap">
+                        <div class="local-audio-label">${safeTitle}</div>
+                        <audio controls preload="metadata" src="${escapeText(audioSrc)}">
+                            Tu navegador no soporta la reproducción de audio HTML5.
+                        </audio>
+                    </div>
+                </div>
             </div>
         `;
     }
@@ -404,8 +545,8 @@ function renderVideoPlayerStage(video) {
 
     return `
         <iframe 
-            src="${embedUrl}" 
-            title="${video.titulo}"
+            src="${escapeText(embedUrl)}" 
+            title="${safeTitle}"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
             allowfullscreen
             loading="lazy">
@@ -439,156 +580,159 @@ function renderVideosGallery(panelElement, tabData) {
     }
 
     function drawVideos() {
-        const foundIndex = videos.findIndex(vid => vid.id === selectedVideoId);
-        const selectedIndex = foundIndex >= 0 ? foundIndex : 0;
-        const selectedVideo = videos[selectedIndex];
-        const recentVideos = recentIds
-            .map(id => videos.find(vid => vid.id === id))
-            .filter(Boolean);
+        try {
+            const foundIndex = videos.findIndex(vid => vid.id === selectedVideoId);
+            const selectedIndex = foundIndex >= 0 ? foundIndex : 0;
+            const selectedVideo = videos[selectedIndex];
+            const recentVideos = recentIds
+                .map(id => videos.find(vid => vid.id === id))
+                .filter(Boolean);
 
-        const filteredVideos = activeCategory === "TODAS"
-            ? videos
-            : videos.filter(vid => vid.tag === activeCategory);
+            const filteredVideos = activeCategory === "TODAS"
+                ? videos
+                : videos.filter(vid => vid.tag === activeCategory);
 
-        const isInsta = isInstagramVideo(selectedVideo);
+            const isInsta = isInstagramVideo(selectedVideo);
+            const isSpotify = isSpotifyVideo(selectedVideo);
+            const isAudio = isIvooxAudio(selectedVideo) || isLocalAudio(selectedVideo);
 
-        panelElement.innerHTML = `
-            <div class="gallery-layout">
-                <!-- COLUMNA IZQUIERDA: LOS 5 VIDEOS RECIENTES VISITADOS -->
-                <aside class="gallery-sidebar" aria-label="Videos vistos recientemente">
-                    <h3 class="gallery-sidebar-title">Recientes</h3>
-                    <div class="recent-list">
-                        ${recentVideos.map(item => `
-                            <article 
-                                class="recent-card ${item.id === selectedVideo.id ? 'is-current' : ''}" 
-                                data-video-id="${item.id}"
-                                title="Reproducir: ${item.titulo}">
-                                <div class="recent-thumb-wrapper recent-video-thumb">
-                                    <img src="${getVideoThumbnail(item)}" alt="${item.titulo}" loading="lazy">
-                                    <span class="video-play-mini">
-                                        <i class="${isInstagramVideo(item) ? 'fab fa-instagram' : 'fas fa-play'}"></i>
-                                    </span>
-                                </div>
-                                <span class="media-tag-pill">${item.tag}</span>
-                                <h4 class="recent-card-title">${item.titulo}</h4>
-                                <div class="recent-card-meta">${item.lugar} • ${item.fecha}</div>
-                            </article>
-                        `).join('')}
+            const gridCardsHtml = filteredVideos.map(item => `
+                <article 
+                    class="grid-photo-card ${item.id === selectedVideo.id ? 'is-selected' : ''}" 
+                    data-video-id="${escapeText(item.id)}">
+                    <div class="grid-photo-thumb">
+                        <img src="${escapeText(getVideoThumbnail(item))}" alt="${escapeText(item.titulo)}" loading="lazy">
+                        <span class="grid-photo-badge-icon" title="Abrir contenido">
+                            <i class="${getMediaBadgeIconClass(item)}"></i>
+                        </span>
                     </div>
-                </aside>
-
-                <!-- PANEL DERECHO: TÍTULO + VISOR + DESCRIPCIÓN ABAJO + RESTO DE VIDEOS -->
-                <div class="gallery-main-panel">
-                    <div id="featured-video-anchor">
-                        <h2 class="gallery-main-title">${tabData.encabezado}</h2>
-                        <div class="gallery-main-subtitle">${tabData.subtitulo}</div>
-                        <p class="gallery-main-intro">${tabData.descripcion}</p>
+                    <div class="grid-photo-body">
+                        <div><span class="media-tag-pill">${escapeText(item.tag || 'MEDIA')}</span></div>
+                        <h5 class="grid-photo-title">${escapeText(item.titulo)}</h5>
+                        <div class="grid-photo-meta">${escapeText(item.lugar)} • ${escapeText(item.fecha)}</div>
                     </div>
+                </article>
+            `).join('');
 
-                    <!-- Visor principal del video -->
-                    <div class="featured-viewer-card">
-                        <div class="featured-video-stage ${isInsta ? 'is-instagram-stage' : ''}">
-                            <button type="button" class="viewer-nav-btn viewer-nav-prev" id="btn-prev-video" title="Video anterior" aria-label="Video anterior">
-                                <i class="fas fa-chevron-left"></i>
-                            </button>
-
-                            ${renderVideoPlayerStage(selectedVideo)}
-
-                            <button type="button" class="viewer-nav-btn viewer-nav-next" id="btn-next-video" title="Video siguiente" aria-label="Video siguiente">
-                                <i class="fas fa-chevron-right"></i>
-                            </button>
-
-                            <span class="viewer-counter-badge">${selectedIndex + 1} / ${videos.length}</span>
-                        </div>
-
-                        <!-- Descripción DEBAJO del video -->
-                        <div class="featured-caption-body">
-                            <span class="media-tag-pill">${selectedVideo.tag}</span>
-                            <h3 class="featured-caption-title">${selectedVideo.titulo}</h3>
-                            <div class="featured-caption-meta">
-                                <span><i class="fas fa-map-marker-alt me-1 text-secondary"></i>${selectedVideo.lugar}</span>
-                                <span><i class="fas fa-user me-1 text-secondary"></i>${selectedVideo.autor}</span>
-                                <span><i class="far fa-calendar-alt me-1 text-secondary"></i>${selectedVideo.fecha}</span>
-                            </div>
-                            <p class="featured-caption-desc">${selectedVideo.descripcion}</p>
-                        </div>
-                    </div>
-
-                    <!-- Grilla inferior: Todo el resto de videos -->
-                    <div class="gallery-grid-header">
-                        <div>
-                            <h4 class="fw-bold text-dark mb-0" style="font-size: 1.05rem;">Videoteca del proyecto</h4>
-                            <small class="text-muted">Haz clic en cualquier video para reproducirlo en el visor principal</small>
-                        </div>
-                        <div class="gallery-filter-pills">
-                            ${categories.map(cat => `
-                                <button 
-                                    type="button" 
-                                    class="filter-pill-btn ${cat === activeCategory ? 'active' : ''}" 
-                                    data-video-category="${cat}">
-                                    ${cat}
-                                </button>
+            panelElement.innerHTML = `
+                <div class="gallery-layout">
+                    <aside class="gallery-sidebar" aria-label="Videos vistos recientemente">
+                        <h3 class="gallery-sidebar-title">Recientes</h3>
+                        <div class="recent-list">
+                            ${recentVideos.map(item => `
+                                <article 
+                                    class="recent-card ${item.id === selectedVideo.id ? 'is-current' : ''}" 
+                                    data-video-id="${escapeText(item.id)}"
+                                    title="Reproducir: ${escapeText(item.titulo)}">
+                                    <div class="recent-thumb-wrapper recent-video-thumb">
+                                        <img src="${escapeText(getVideoThumbnail(item))}" alt="${escapeText(item.titulo)}" loading="lazy">
+                                        <span class="video-play-mini">
+                                            <i class="${getMediaBadgeIconClass(item)}"></i>
+                                        </span>
+                                    </div>
+                                    <span class="media-tag-pill">${escapeText(item.tag || 'MEDIA')}</span>
+                                    <h4 class="recent-card-title">${escapeText(item.titulo)}</h4>
+                                    <div class="recent-card-meta">${escapeText(item.lugar)} • ${escapeText(item.fecha)}</div>
+                                </article>
                             `).join('')}
                         </div>
-                    </div>
+                    </aside>
 
-                    <div class="gallery-grid">
-                        ${filteredVideos.map(item => `
-                            <article 
-                                class="grid-photo-card ${item.id === selectedVideo.id ? 'is-selected' : ''}" 
-                                data-video-id="${item.id}">
-                                <div class="grid-photo-thumb">
-                                    <img src="${getVideoThumbnail(item)}" alt="${item.titulo}" loading="lazy">
-                                    <span class="grid-photo-badge-icon" title="Reproducir video">
-                                        <i class="${isInstagramVideo(item) ? 'fab fa-instagram' : 'fas fa-play'}"></i>
-                                    </span>
+                    <div class="gallery-main-panel">
+                        <div id="featured-video-anchor">
+                            <h2 class="gallery-main-title">${escapeText(tabData.encabezado)}</h2>
+                            <div class="gallery-main-subtitle">${escapeText(tabData.subtitulo)}</div>
+                            <p class="gallery-main-intro">${escapeText(tabData.descripcion)}</p>
+                        </div>
+
+                        <div class="featured-viewer-card">
+                            <div class="featured-video-stage ${isInsta ? 'is-instagram-stage' : ''} ${isSpotify ? 'is-spotify-stage' : ''} ${isAudio ? 'is-audio-stage' : ''}">
+                                <button type="button" class="viewer-nav-btn viewer-nav-prev" id="btn-prev-video" title="Anterior" aria-label="Anterior">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+
+                                ${renderVideoPlayerStage(selectedVideo)}
+
+                                <button type="button" class="viewer-nav-btn viewer-nav-next" id="btn-next-video" title="Siguiente" aria-label="Siguiente">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+
+                                <span class="viewer-counter-badge">${selectedIndex + 1} / ${videos.length}</span>
+                            </div>
+
+                            <div class="featured-caption-body">
+                                <span class="media-tag-pill">${escapeText(selectedVideo.tag || 'MEDIA')}</span>
+                                <h3 class="featured-caption-title">${escapeText(selectedVideo.titulo)}</h3>
+                                <div class="featured-caption-meta">
+                                    <span><i class="fas fa-map-marker-alt me-1 text-secondary"></i>${escapeText(selectedVideo.lugar)}</span>
+                                    <span><i class="fas fa-user me-1 text-secondary"></i>${escapeText(selectedVideo.autor)}</span>
+                                    <span><i class="far fa-calendar-alt me-1 text-secondary"></i>${escapeText(selectedVideo.fecha)}</span>
                                 </div>
-                                <div class="grid-photo-body">
-                                    <div><span class="media-tag-pill">${item.tag}</span></div>
-                                    <h5 class="grid-photo-title">${item.titulo}</h5>
-                                    <div class="grid-photo-meta">${item.lugar} • ${item.fecha}</div>
-                                </div>
-                            </article>
-                        `).join('')}
+                                <p class="featured-caption-desc">${escapeText(selectedVideo.descripcion)}</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-grid-header">
+                            <div>
+                                <h4 class="fw-bold text-dark mb-0" style="font-size: 1.05rem;">Videoteca del proyecto</h4>
+                                <small class="text-muted">Haz clic en cualquier elemento para abrirlo en el visor principal</small>
+                            </div>
+                            <div class="gallery-filter-pills">
+                                ${categories.map(cat => `
+                                    <button 
+                                        type="button" 
+                                        class="filter-pill-btn ${cat === activeCategory ? 'active' : ''}" 
+                                        data-video-category="${escapeText(cat)}">
+                                        ${escapeText(cat)}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="gallery-grid">
+                            ${gridCardsHtml}
+                        </div>
                     </div>
                 </div>
-            </div>
-        `;
+            `;
 
-        if (isInsta) {
-            ensureInstagramScript();
+            if (isInsta) {
+                ensureInstagramScript();
+            }
+
+            panelElement.querySelectorAll("[data-video-id]").forEach(card => {
+                card.addEventListener("click", () => {
+                    const id = card.getAttribute("data-video-id");
+                    selectVideo(id, true);
+                });
+            });
+
+            const prevBtn = document.getElementById("btn-prev-video");
+            const nextBtn = document.getElementById("btn-next-video");
+
+            if (prevBtn) {
+                prevBtn.addEventListener("click", () => {
+                    const prevIndex = (selectedIndex - 1 + videos.length) % videos.length;
+                    selectVideo(videos[prevIndex].id, false);
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener("click", () => {
+                    const nextIndex = (selectedIndex + 1) % videos.length;
+                    selectVideo(videos[nextIndex].id, false);
+                });
+            }
+
+            panelElement.querySelectorAll("[data-video-category]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeCategory = btn.getAttribute("data-video-category");
+                    drawVideos();
+                });
+            });
+        } catch (err) {
+            console.error("Error al renderizar la pestaña de videos:", err);
         }
-
-        panelElement.querySelectorAll("[data-video-id]").forEach(card => {
-            card.addEventListener("click", () => {
-                const id = card.getAttribute("data-video-id");
-                selectVideo(id, true);
-            });
-        });
-
-        const prevBtn = document.getElementById("btn-prev-video");
-        const nextBtn = document.getElementById("btn-next-video");
-
-        if (prevBtn) {
-            prevBtn.addEventListener("click", () => {
-                const prevIndex = (selectedIndex - 1 + videos.length) % videos.length;
-                selectVideo(videos[prevIndex].id, false);
-            });
-        }
-
-        if (nextBtn) {
-            nextBtn.addEventListener("click", () => {
-                const nextIndex = (selectedIndex + 1) % videos.length;
-                selectVideo(videos[nextIndex].id, false);
-            });
-        }
-
-        panelElement.querySelectorAll("[data-video-category]").forEach(btn => {
-            btn.addEventListener("click", () => {
-                activeCategory = btn.getAttribute("data-video-category");
-                drawVideos();
-            });
-        });
     }
 
     drawVideos();
@@ -619,8 +763,8 @@ function renderPdfViewerStage(report) {
     return `
         <iframe
             class="pdf-reader-iframe"
-            src="${pdfSrc}#view=FitH"
-            title="${report.titulo}"
+            src="${escapeText(pdfSrc)}#view=FitH"
+            title="${escapeText(report.titulo)}"
             loading="lazy">
         </iframe>
     `;
@@ -671,55 +815,52 @@ function renderInformesGallery(panelElement, tabData) {
 
         panelElement.innerHTML = `
             <div class="gallery-layout">
-                <!-- COLUMNA IZQUIERDA: LOS 5 DOCUMENTOS RECIENTES VISITADOS -->
                 <aside class="gallery-sidebar" aria-label="Informes y comunicados vistos recientemente">
                     <h3 class="gallery-sidebar-title">Recientes</h3>
                     <div class="recent-list">
                         ${recentReports.map(item => `
                             <article 
                                 class="recent-card ${item.id === selectedReport.id ? 'is-current' : ''}" 
-                                data-report-id="${item.id}"
-                                title="Abrir: ${item.titulo}">
+                                data-report-id="${escapeText(item.id)}"
+                                title="Abrir: ${escapeText(item.titulo)}">
                                 <div class="recent-thumb-wrapper recent-report-thumb">
-                                    <img src="${getReportThumbnail(item)}" alt="${item.titulo}" loading="lazy">
+                                    <img src="${escapeText(getReportThumbnail(item))}" alt="${escapeText(item.titulo)}" loading="lazy">
                                     <span class="report-pdf-mini">
                                         <i class="far fa-file-pdf"></i>
                                     </span>
                                 </div>
-                                <span class="media-tag-pill">${item.tag}</span>
-                                <h4 class="recent-card-title">${item.titulo}</h4>
-                                <div class="recent-card-meta">${item.lugar} • ${item.fecha}</div>
+                                <span class="media-tag-pill">${escapeText(item.tag)}</span>
+                                <h4 class="recent-card-title">${escapeText(item.titulo)}</h4>
+                                <div class="recent-card-meta">${escapeText(item.lugar)} • ${escapeText(item.fecha)}</div>
                             </article>
                         `).join('')}
                     </div>
                 </aside>
 
-                <!-- PANEL DERECHO: TÍTULO + LECTOR PDF + DESCRIPCIÓN ABAJO + GRILLA -->
                 <div class="gallery-main-panel">
                     <div id="featured-report-anchor">
-                        <h2 class="gallery-main-title">${tabData.encabezado}</h2>
-                        <div class="gallery-main-subtitle">${tabData.subtitulo}</div>
-                        <p class="gallery-main-intro">${tabData.descripcion}</p>
+                        <h2 class="gallery-main-title">${escapeText(tabData.encabezado)}</h2>
+                        <div class="gallery-main-subtitle">${escapeText(tabData.subtitulo)}</div>
+                        <p class="gallery-main-intro">${escapeText(tabData.descripcion)}</p>
                     </div>
 
-                    <!-- Visor principal del PDF -->
                     <div class="featured-viewer-card">
                         <div class="pdf-viewer-toolbar">
                             <div class="pdf-toolbar-title">
                                 <i class="far fa-file-pdf text-danger me-2"></i>
-                                <span>${selectedReport.titulo}</span>
+                                <span>${escapeText(selectedReport.titulo)}</span>
                             </div>
                             <div class="pdf-toolbar-actions">
                                 ${hasPdf ? `
-                                    <a href="${selectedReport.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">
+                                    <a href="${escapeText(selectedReport.pdfUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">
                                         <i class="fas fa-external-link-alt me-1"></i>Abrir PDF
                                     </a>
-                                    <a href="${selectedReport.pdfUrl}" download class="btn btn-sm btn-outline-secondary">
+                                    <a href="${escapeText(selectedReport.pdfUrl)}" download class="btn btn-sm btn-outline-secondary">
                                         <i class="fas fa-download me-1"></i>Descargar
                                     </a>
                                 ` : ''}
                                 ${hasOneDrive ? `
-                                    <a href="${selectedReport.onedriveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">
+                                    <a href="${escapeText(selectedReport.onedriveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">
                                         <i class="fas fa-cloud me-1"></i>OneDrive
                                     </a>
                                 ` : ''}
@@ -739,20 +880,18 @@ function renderInformesGallery(panelElement, tabData) {
                             </button>
                         </div>
 
-                        <!-- Descripción DEBAJO del lector PDF -->
                         <div class="featured-caption-body">
-                            <span class="media-tag-pill">${selectedReport.tag}</span>
-                            <h3 class="featured-caption-title">${selectedReport.titulo}</h3>
+                            <span class="media-tag-pill">${escapeText(selectedReport.tag)}</span>
+                            <h3 class="featured-caption-title">${escapeText(selectedReport.titulo)}</h3>
                             <div class="featured-caption-meta">
-                                <span><i class="fas fa-map-marker-alt me-1 text-secondary"></i>${selectedReport.lugar}</span>
-                                <span><i class="fas fa-user me-1 text-secondary"></i>${selectedReport.autor}</span>
-                                <span><i class="far fa-calendar-alt me-1 text-secondary"></i>${selectedReport.fecha}</span>
+                                <span><i class="fas fa-map-marker-alt me-1 text-secondary"></i>${escapeText(selectedReport.lugar)}</span>
+                                <span><i class="fas fa-user me-1 text-secondary"></i>${escapeText(selectedReport.autor)}</span>
+                                <span><i class="far fa-calendar-alt me-1 text-secondary"></i>${escapeText(selectedReport.fecha)}</span>
                             </div>
-                            <p class="featured-caption-desc">${selectedReport.descripcion}</p>
+                            <p class="featured-caption-desc">${escapeText(selectedReport.descripcion)}</p>
                         </div>
                     </div>
 
-                    <!-- Grilla inferior: Comunicados de prensa e informes periodísticos -->
                     <div class="gallery-grid-header">
                         <div>
                             <h4 class="fw-bold text-dark mb-0" style="font-size: 1.05rem;">Documentos del proyecto</h4>
@@ -763,8 +902,8 @@ function renderInformesGallery(panelElement, tabData) {
                                 <button 
                                     type="button" 
                                     class="filter-pill-btn ${cat === activeCategory ? 'active' : ''}" 
-                                    data-report-category="${cat}">
-                                    ${cat}
+                                    data-report-category="${escapeText(cat)}">
+                                    ${escapeText(cat)}
                                 </button>
                             `).join('')}
                         </div>
@@ -774,22 +913,22 @@ function renderInformesGallery(panelElement, tabData) {
                         ${filteredReports.length ? filteredReports.map(item => `
                             <article 
                                 class="grid-photo-card ${item.id === selectedReport.id ? 'is-selected' : ''}" 
-                                data-report-id="${item.id}">
+                                data-report-id="${escapeText(item.id)}">
                                 <div class="grid-photo-thumb">
-                                    <img src="${getReportThumbnail(item)}" alt="${item.titulo}" loading="lazy">
+                                    <img src="${escapeText(getReportThumbnail(item))}" alt="${escapeText(item.titulo)}" loading="lazy">
                                     <span class="grid-photo-badge-icon" title="Leer PDF">
                                         <i class="far fa-file-pdf"></i>
                                     </span>
                                 </div>
                                 <div class="grid-photo-body">
-                                    <div><span class="media-tag-pill">${item.tag}</span></div>
-                                    <h5 class="grid-photo-title">${item.titulo}</h5>
-                                    <div class="grid-photo-meta">${item.lugar} • ${item.fecha}</div>
+                                    <div><span class="media-tag-pill">${escapeText(item.tag)}</span></div>
+                                    <h5 class="grid-photo-title">${escapeText(item.titulo)}</h5>
+                                    <div class="grid-photo-meta">${escapeText(item.lugar)} • ${escapeText(item.fecha)}</div>
                                 </div>
                             </article>
                         `).join('') : `
                             <div class="col-12">
-                                <p class="text-muted mb-0">No hay documentos en la categoría "${activeCategory}".</p>
+                                <p class="text-muted mb-0">No hay documentos en la categoría "${escapeText(activeCategory)}".</p>
                             </div>
                         `}
                     </div>
@@ -839,18 +978,18 @@ function renderInformesGallery(panelElement, tabData) {
 function renderSimpleTabContent(panelElement, currentTab) {
     panelElement.innerHTML = `
         <div class="mb-4">
-            <h2 class="gallery-main-title">${currentTab.encabezado}</h2>
-            <div class="gallery-main-subtitle">${currentTab.subtitulo}</div>
-            <p class="gallery-main-intro mb-0">${currentTab.descripcion}</p>
+            <h2 class="gallery-main-title">${escapeText(currentTab.encabezado)}</h2>
+            <div class="gallery-main-subtitle">${escapeText(currentTab.subtitulo)}</div>
+            <p class="gallery-main-intro mb-0">${escapeText(currentTab.descripcion)}</p>
         </div>
 
         <div class="row g-4">
             ${(currentTab.items || []).map(item => `
                 <div class="col-md-4">
                     <div class="p-4 border rounded-3 bg-light h-100">
-                        <span class="media-tag-pill mb-2">${item.tag}</span>
-                        <h5 class="fw-bold text-dark mb-1">${item.titulo}</h5>
-                        <div class="text-muted small">${item.meta}</div>
+                        <span class="media-tag-pill mb-2">${escapeText(item.tag)}</span>
+                        <h5 class="fw-bold text-dark mb-1">${escapeText(item.titulo)}</h5>
+                        <div class="text-muted small">${escapeText(item.meta)}</div>
                     </div>
                 </div>
             `).join('')}
